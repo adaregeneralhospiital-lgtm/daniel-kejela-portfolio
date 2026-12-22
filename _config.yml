@@ -1,0 +1,6 @@
+exclude:
+  - admin
+  - data
+  - documents
+  - server.py
+  - tests

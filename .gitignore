@@ -1,0 +1,5 @@
+data/
+assets/uploads/
+documents/
+__pycache__/
+*.py[cod]
