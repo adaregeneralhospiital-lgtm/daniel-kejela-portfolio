@@ -15,13 +15,26 @@
       <form class="login-card" id="loginForm">
         <p class="eyebrow">PRIVATE CONTENT MANAGEMENT</p>
         <h1 id="loginTitle">Sign in</h1>
-        <p class="muted">Use the local admin account created from the server terminal.</p>
+        <p class="muted">Use your admin username and access key.</p>
         <label>Username<input name="username" autocomplete="username" required maxlength="32"></label>
-        <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+        <label>Password or access key<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
         <button class="button button-primary" type="submit">Sign in <span aria-hidden="true">→</span></button>
         <p class="form-message" id="loginMessage" role="status" aria-live="polite"></p>
       </form>
-      <p class="footnote">This admin runs on your computer only. Do not expose it directly to the internet.</p>
+      <form class="login-card" id="setupForm" hidden>
+        <p class="eyebrow">FIRST-TIME CLOUD SETUP</p>
+        <h1>Create admin account</h1>
+        <p class="muted">Use the bootstrap key configured in Cloudflare, then generate a unique access key and save it in your password manager.</p>
+        <label>Username<input name="username" autocomplete="username" required minlength="3" maxlength="32"></label>
+        <label>Cloudflare bootstrap key<input name="bootstrapKey" type="password" autocomplete="off" required maxlength="128"></label>
+        <label>New admin access key<input name="password" type="password" autocomplete="new-password" required minlength="43" maxlength="43"></label>
+        <button class="button button-outline" id="generateSetupKeyButton" type="button">Generate secure access key</button>
+        <label>Confirm access key<input name="confirmPassword" type="password" autocomplete="new-password" required minlength="43" maxlength="43"></label>
+        <button class="button button-primary" type="submit">Create admin account</button>
+        <p class="form-message" id="setupMessage" role="status" aria-live="polite"></p>
+      </form>
+      <p class="footnote" id="setupUnavailable" hidden>Admin setup is not configured. Set the ADMIN_BOOTSTRAP_KEY secret in Cloudflare, then reload this page.</p>
+      <p class="footnote">The local server binds to localhost. Cloudflare admin access uses a generated key and a one-time bootstrap secret.</p>
     </section>
 
     <section class="dashboard" id="dashboardView" hidden>
@@ -42,7 +55,7 @@
             <button type="button" data-section="contact">Contact details</button>
             <button type="button" data-section="password">Change password</button>
           </nav>
-          <p class="sidebar-note">Changes are saved to the local SQLite database and appear on the public portfolio.</p>
+          <p class="sidebar-note">Changes are saved to the configured content database and appear on the public portfolio.</p>
         </aside>
         <section class="editor-area" aria-labelledby="sectionTitle">
           <div class="section-toolbar">
@@ -68,9 +81,10 @@
             <form class="password-form" id="passwordForm">
               <p class="eyebrow">ACCOUNT SECURITY</p>
               <h2 id="passwordTitle">Change your password</h2>
-              <p class="muted">Enter your current password, then choose a new one of at least 14 characters.</p>
+              <p class="muted" id="passwordGuidance">Enter your current password, then choose a new one of at least 14 characters.</p>
               <label class="field">Current password<input name="currentPassword" type="password" autocomplete="current-password" minlength="14" maxlength="128" required></label>
               <label class="field">New password<input name="newPassword" type="password" autocomplete="new-password" minlength="14" maxlength="128" required></label>
+              <button class="button button-outline" id="generatePasswordKeyButton" type="button" hidden>Generate secure access key</button>
               <label class="field">Confirm new password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="14" maxlength="128" required></label>
               <button class="button button-primary" type="submit">Update password</button>
             </form>

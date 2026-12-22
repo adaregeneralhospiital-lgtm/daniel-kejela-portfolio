@@ -91,11 +91,15 @@ const loginView = document.getElementById('loginView');
 const dashboardView = document.getElementById('dashboardView');
 const loginForm = document.getElementById('loginForm');
 const loginMessage = document.getElementById('loginMessage');
+const setupForm = document.getElementById('setupForm');
+const setupMessage = document.getElementById('setupMessage');
+const setupUnavailable = document.getElementById('setupUnavailable');
 const dashboardMessage = document.getElementById('dashboardMessage');
 const sectionTitle = document.getElementById('sectionTitle');
 const editorLayout = document.getElementById('editorLayout');
 const passwordPanel = document.getElementById('passwordPanel');
 const passwordForm = document.getElementById('passwordForm');
+const passwordGuidance = document.getElementById('passwordGuidance');
 const recordListWrap = document.getElementById('recordListWrap');
 const recordList = document.getElementById('recordList');
 const recordForm = document.getElementById('recordForm');
@@ -111,6 +115,7 @@ let currentSection = 'projects';
 let records = [];
 let selectedId = null;
 let isNewRecord = false;
+let cloudKeyAuthentication = false;
 
 async function request(path, options = {}) {
   const isBinaryBody = typeof Blob !== 'undefined' && options.body instanceof Blob;
@@ -135,13 +140,53 @@ async function request(path, options = {}) {
 function showLogin() {
   loginView.hidden = false;
   dashboardView.hidden = true;
+  loginForm.elements.password.value = '';
+  loginForm.elements.password.type = 'password';
 }
 
-async function showDashboard(token) {
+function configurePasswordForm(keyAuthentication) {
+  cloudKeyAuthentication = keyAuthentication;
+  const minimumLength = keyAuthentication ? 43 : 14;
+  for (const name of ['currentPassword', 'newPassword', 'confirmPassword']) {
+    passwordForm.elements[name].minLength = minimumLength;
+  }
+  passwordGuidance.textContent = keyAuthentication
+    ? 'Cloudflare Free uses a generated 43-character access key. Generate a new one and store it in your password manager.'
+    : 'Enter your current password, then choose a new one of at least 14 characters.';
+  document.getElementById('generatePasswordKeyButton').hidden = !keyAuthentication;
+}
+
+async function showDashboard(token, keyAuthentication = false) {
+  configurePasswordForm(keyAuthentication);
   csrfToken = token;
   loginView.hidden = true;
   dashboardView.hidden = false;
   await loadSection(currentSection);
+}
+
+function showSetup(enabled) {
+  loginView.hidden = false;
+  dashboardView.hidden = true;
+  loginForm.hidden = true;
+  setupForm.hidden = !enabled;
+  setupUnavailable.hidden = enabled;
+}
+
+function generateAccessKey(input, confirmation, message) {
+  if (!globalThis.crypto?.getRandomValues) {
+    message.textContent = 'Secure key generation is unavailable in this browser.';
+    return;
+  }
+  const bytes = globalThis.crypto.getRandomValues(new Uint8Array(32));
+  const key = btoa(String.fromCharCode(...bytes))
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/g, '');
+  input.value = key;
+  confirmation.value = key;
+  input.type = 'text';
+  confirmation.type = 'text';
+  message.textContent = 'Secure key generated. Copy it to your password manager before continuing.';
 }
 
 function setMessage(message, isError = false) {
@@ -397,10 +442,55 @@ loginForm.addEventListener('submit', async (event) => {
       }),
     });
     loginForm.reset();
-    await showDashboard(result.csrf);
+    loginForm.elements.password.type = 'password';
+    await showDashboard(result.csrf, result.keyAuthentication === true);
   } catch (error) {
     loginMessage.textContent = error.message;
   }
+});
+
+setupForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  setupMessage.textContent = '';
+  const form = new FormData(setupForm);
+  const username = form.get('username');
+  const bootstrapKey = form.get('bootstrapKey');
+  const password = form.get('password');
+  if (password !== form.get('confirmPassword')) {
+    setupMessage.textContent = 'The access keys do not match.';
+    return;
+  }
+  try {
+    await request('/api/admin/setup', {
+      method: 'POST',
+      body: JSON.stringify({ username, bootstrapKey, password }),
+    });
+    loginForm.hidden = false;
+    setupForm.hidden = true;
+    setupUnavailable.hidden = true;
+    loginForm.elements.username.value = username;
+    loginForm.elements.password.value = password;
+    loginForm.elements.password.type = 'text';
+    loginMessage.textContent = 'Admin created. Store the generated access key in your password manager, then sign in.';
+  } catch (error) {
+    setupMessage.textContent = error.message;
+  }
+});
+
+document.getElementById('generateSetupKeyButton').addEventListener('click', () => {
+  generateAccessKey(
+    setupForm.elements.password,
+    setupForm.elements.confirmPassword,
+    setupMessage,
+  );
+});
+
+document.getElementById('generatePasswordKeyButton').addEventListener('click', () => {
+  generateAccessKey(
+    passwordForm.elements.newPassword,
+    passwordForm.elements.confirmPassword,
+    dashboardMessage,
+  );
 });
 
 sectionNav.addEventListener('click', (event) => {
@@ -425,6 +515,10 @@ passwordForm.addEventListener('submit', async (event) => {
   const form = new FormData(passwordForm);
   const currentPassword = form.get('currentPassword');
   const newPassword = form.get('newPassword');
+  if (cloudKeyAuthentication && (currentPassword.length !== 43 || newPassword.length !== 43)) {
+    setMessage('Cloudflare access keys must be generated 43-character keys.', true);
+    return;
+  }
   if (newPassword !== form.get('confirmPassword')) {
     setMessage('The new passwords do not match.', true);
     return;
@@ -485,7 +579,14 @@ document.getElementById('logoutButton').addEventListener('click', async () => {
 });
 
 request('/api/admin/session')
-  .then((result) => result.authenticated ? showDashboard(result.csrf) : showLogin())
+  .then((result) => {
+    if (result.authenticated) return showDashboard(result.csrf, result.keyAuthentication === true);
+    if (result.setupRequired) return showSetup(result.setupEnabled === true);
+    showLogin();
+    loginForm.hidden = false;
+    setupForm.hidden = true;
+    setupUnavailable.hidden = true;
+  })
   .catch((error) => {
     showLogin();
     loginMessage.textContent = `Admin service unavailable: ${error.message}`;

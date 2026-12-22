@@ -39,6 +39,7 @@ textarea { min-height: 95px; resize: vertical; }
 .button-outline { border-color: var(--line); background: transparent; color: var(--text); }
 .button-danger { border-color: #823a4a; background: transparent; color: var(--danger); }
 .login-card>.button { width: 100%; margin-top: 21px; }
+.login-card>#generateSetupKeyButton, .password-form>#generatePasswordKeyButton { width: 100%; margin-top: 10px; }
 .form-message, .status-message { min-height: 20px; margin: 12px 0 0; color: var(--danger); font-size: 11px; }
 .footnote { max-width: 410px; text-align: center; }
 .topbar { height: 74px; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
