@@ -3,3 +3,6 @@ assets/uploads/
 documents/
 __pycache__/
 *.py[cod]
+node_modules/
+.wrangler/
+.dev.vars

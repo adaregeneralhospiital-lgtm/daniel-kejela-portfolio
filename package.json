@@ -1,0 +1,13 @@
+{
+  "name": "daniel-kejela-portfolio-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:worker": "node --test cloudflare/worker.test.js",
+    "dev": "wrangler dev --config cloudflare/wrangler.jsonc",
+    "deploy": "wrangler deploy --config cloudflare/wrangler.jsonc"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

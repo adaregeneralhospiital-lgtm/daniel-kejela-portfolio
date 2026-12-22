@@ -38,7 +38,55 @@ Admin photo uploads accept PNG, JPEG, and WebP files up to 5 MB. Images are stor
 The admin dashboard includes a password-change form that requires the current password and signs out all admin sessions after a successful change.
 
 ## Publish
-The portfolio can be published with GitHub Pages as a static website. The hosted version uses the bundled portfolio content; the Python backend, SQLite database, admin, and admin-managed updates/uploads remain local-only. GitHub Pages hides the non-functional admin link and excludes the backend/admin output. The CV PDFs, local database, and uploaded admin photos are excluded from Git.
+The full portfolio is designed to run on Cloudflare Workers with static assets, D1 for content and admin sessions, and R2 for admin image uploads. Workers and D1 use their Free plans. R2 is usage-billed after its included monthly allowance and must be activated separately. Deployment steps are below. The source repository is public; private CV PDFs, the local SQLite database, and local uploaded images are excluded from source control and Cloudflare static assets.
+
+GitHub Pages can host only the static frontend; it cannot run the Python backend or manage cloud content. Use Cloudflare for the full-stack site.
+
+## Deploy to Cloudflare Workers
+
+The Cloudflare deployment uses only the included Free-tier services. It does not import the local SQLite database, local admin account, PDFs, or local uploads. The Worker initializes its content from `cloudflare/default-content.json`.
+
+1. Install Node.js 20 or newer, then install the project tools and authenticate:
+
+   ```powershell
+   npm install
+   npx wrangler login
+   ```
+
+2. Create the Free-tier D1 database:
+
+   ```powershell
+   npx wrangler d1 create daniel-kejela-portfolio
+   ```
+
+   Copy the D1 database ID from the first command into `database_id` in `cloudflare/wrangler.jsonc`. Do not replace it with an account token or other secret.
+
+3. R2 must be activated in **Storage & databases > R2** before the bucket can be created. Cloudflare's checkout lists a $0/month base fee, but requires a payment method and bills usage above the free allowance. The included allowance is shared across the account. Do not continue unless you accept those terms; if activated, create the bucket:
+
+   ```powershell
+   npx wrangler r2 bucket create daniel-kejela-portfolio-uploads
+   ```
+
+4. Apply the D1 schema and deploy:
+
+   ```powershell
+   npx wrangler d1 migrations apply daniel-kejela-portfolio --remote --config cloudflare/wrangler.jsonc
+   npx wrangler deploy --config cloudflare/wrangler.jsonc
+   ```
+
+   Wrangler prints the public `workers.dev` URL. No custom domain or paid plan is required.
+
+5. Configure the one-time admin bootstrap secret using a password manager to generate a random 32-byte value. Set it in Cloudflare (never commit it):
+
+   ```powershell
+   npx wrangler secret put ADMIN_BOOTSTRAP_KEY --config cloudflare/wrangler.jsonc
+   ```
+
+   Then open `<your-workers.dev-url>/admin/`, enter that bootstrap key, and use **Generate secure access key** to create the admin credential. Save the generated key in a password manager before creating the account. The bootstrap key is only used for first-time setup; it cannot create another admin after the first account exists.
+
+The Cloudflare Free Worker CPU limit is 10 ms per request. To stay within that limit, the cloud admin uses a generated 43-character, 256-bit access key with a random salt; the local Python backend retains its existing PBKDF2 password flow. This app caps cloud images at 5 MB each, 9 GiB total, and 10,000 objects. Worker Free also limits requests to 100,000 per day, keeping this app's R2 reads below the 10-million monthly allowance. R2 usage from other account resources shares the same allowance and can still cause overage charges. D1/R2 usage must remain within their included monthly/daily quotas. Do not upgrade Workers to Paid or exceed any included R2/D1 allowance.
+
+For local development, continue using `python server.py` and `python -m unittest discover -s tests`. Cloudflare Worker unit tests run with `npm run test:worker`; use `npm run dev` for a local Worker preview after creating the D1/R2 resources and configuring Wrangler.
 
 ## Content notes
 The website is a curated personal profile, not a CV. Selected career details and reported impact figures use the supplied CV as a source; source documents may remain in the local `documents/` folder but are not linked from the public page or included in Git.
