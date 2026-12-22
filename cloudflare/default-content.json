@@ -1,0 +1,179 @@
+{
+  "projects": [
+    {
+      "id": "budget-optimization",
+      "category": "01 / FINANCIAL INTELLIGENCE",
+      "title": "AI-Powered Budget Optimization Tool",
+      "description": "Python and machine learning applied to budget optimization and surplus inventory cost reduction.",
+      "tags": [
+        "Python",
+        "Machine Learning",
+        "Budgeting"
+      ],
+      "visual": "budget",
+      "url": "",
+      "conceptUrl": ""
+    },
+    {
+      "id": "hospital-billing",
+      "category": "02 / HEALTHCARE TECHNOLOGY",
+      "title": "Hospital Billing Mobile App",
+      "description": "An Android/Kotlin billing solution designed to reduce manual errors and accelerate revenue collection.",
+      "tags": [
+        "Android",
+        "Kotlin",
+        "Mobile development"
+      ],
+      "visual": "billing",
+      "url": "",
+      "conceptUrl": ""
+    },
+    {
+      "id": "regional-training",
+      "category": "03 / CAPACITY BUILDING",
+      "title": "Regional Digital & Financial Literacy",
+      "description": "Training and mentoring for rural healthcare workers in financial and digital tools.",
+      "tags": [
+        "Training",
+        "Digital literacy",
+        "Healthcare"
+      ],
+      "visual": "training",
+      "url": "",
+      "conceptUrl": ""
+    },
+    {
+      "id": "adare-website",
+      "category": "04 / HEALTHCARE WEB DESIGN",
+      "title": "Adare General Hospital Website",
+      "description": "Explore the live hospital website and this portfolio’s responsive design concept for patient and service information.",
+      "tags": [
+        "Web design",
+        "Healthcare",
+        "Responsive"
+      ],
+      "visual": "hospital",
+      "url": "https://adaregeneralhospital.com/",
+      "conceptUrl": "adare-hospital/index.html"
+    }
+  ],
+  "experience": [
+    {
+      "id": "finance-officer",
+      "date": "SEPT 2015 — PRESENT",
+      "role": "Finance Officer",
+      "tag": "Healthcare finance",
+      "organization": "Adare General Hospital · Hawassa",
+      "description": "Leading and strengthening financial processes in a public healthcare environment, with a focus on compliance, operational efficiency, and digital enablement.",
+      "highlights": [
+        "Achieved 100% IFRS compliance and reduced financial discrepancies by 25% through strengthened internal audit systems.",
+        "Built advanced Excel and Power BI models, reducing reconciliation time by 30%.",
+        "Introduced AI-powered forecasting, improving budget accuracy by 20%.",
+        "Led development of an Android hospital billing app, reducing manual errors by 40% and accelerating revenue collection.",
+        "Managed an annual operating budget of ETB 180 million and implemented cost-containment strategies that reduced operating expenses by 15%.",
+        "Trained and mentored 50+ finance and pharmacy staff on IFRS, APTS, and digital tools across Sidama."
+      ]
+    },
+    {
+      "id": "financial-trainer",
+      "date": "2017 — 2023",
+      "role": "Financial Expert & Trainer",
+      "tag": "Consultancy",
+      "organization": "South Ethiopia Region Government · Health Bureau",
+      "description": "Contributed to regional pharmaceutical finance capability and accountability through technical support and professional training.",
+      "highlights": [
+        "Key member of the regional APTS rollout team; trained 200+ auditors, accountants, and pharmacy professionals.",
+        "Simplified pharmaceutical finance concepts to improve audit compliance and accountability.",
+        "Received formal commendation for technical and training contributions."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "finance-governance",
+      "icon": "₣",
+      "title": "Finance & Governance",
+      "description": "Strong financial controls and accountable healthcare operations.",
+      "tags": [
+        "Financial management",
+        "IFRS & APTS",
+        "Budgeting",
+        "Internal auditing",
+        "Risk management"
+      ]
+    },
+    {
+      "id": "data-intelligence",
+      "icon": "⌘",
+      "title": "Data & Intelligence",
+      "description": "Turning complex data into practical decisions and forecasts.",
+      "tags": [
+        "Python",
+        "Power BI",
+        "Tableau",
+        "SQL",
+        "Advanced Excel",
+        "Predictive modeling"
+      ]
+    },
+    {
+      "id": "ai-development",
+      "icon": "✳",
+      "title": "AI & Development",
+      "description": "Building and applying technology to simplify workflows.",
+      "tags": [
+        "TensorFlow",
+        "Scikit-learn",
+        "Android / Kotlin",
+        "Firebase",
+        "REST APIs",
+        "Prompt engineering"
+      ]
+    },
+    {
+      "id": "leadership",
+      "icon": "◎",
+      "title": "Leadership & Enablement",
+      "description": "Helping teams adopt better systems, skills, and standards.",
+      "tags": [
+        "Training of Trainers",
+        "SOP development",
+        "Team leadership",
+        "Capacity building",
+        "Workflow optimization"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "phd",
+      "year": "IN PROGRESS",
+      "title": "PhD in Community Development",
+      "institution": "Leadstar Christian University",
+      "details": "Thesis: Patient Satisfaction and Perceptions of Community Pharmacy Services in Sidama Region"
+    },
+    {
+      "id": "mba",
+      "year": "DEC 2020",
+      "title": "Master of Business Administration",
+      "institution": "Pharma College, Hawassa",
+      "details": "GPA: 3.55 / 4.0"
+    },
+    {
+      "id": "ba",
+      "year": "JUL 2015",
+      "title": "BA in Accounting and Finance",
+      "institution": "Hawassa University",
+      "details": ""
+    }
+  ],
+  "contact": {
+    "email": "danimengistu@gmail.com",
+    "phone": "+251 916 41 17 02",
+    "location": "Hawassa, Ethiopia"
+  },
+  "profile": {
+    "portrait": "assets/portrait.png"
+  },
+  "updates": []
+}

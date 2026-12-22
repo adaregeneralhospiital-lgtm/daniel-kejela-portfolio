@@ -1,0 +1,25 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "daniel-kejela-portfolio",
+  "main": "./worker.js",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": "..",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/assets/uploads/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "daniel-kejela-portfolio",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "./migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "UPLOADS",
+      "bucket_name": "daniel-kejela-portfolio-uploads"
+    }
+  ]
+}
