@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b1424">
+  <title>Portfolio Admin | Dr. Daniel Mengistu</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="login-view" id="loginView" aria-labelledby="loginTitle">
+      <a class="brand" href="/" aria-label="Return to portfolio"><span class="brand-mark">DM</span><span>Dr. Daniel Mengistu<small>PORTFOLIO ADMIN</small></span></a>
+      <form class="login-card" id="loginForm">
+        <p class="eyebrow">PRIVATE CONTENT MANAGEMENT</p>
+        <h1 id="loginTitle">Sign in</h1>
+        <p class="muted">Use the local admin account created from the server terminal.</p>
+        <label>Username<input name="username" autocomplete="username" required maxlength="32"></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+        <button class="button button-primary" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        <p class="form-message" id="loginMessage" role="status" aria-live="polite"></p>
+      </form>
+      <p class="footnote">This admin runs on your computer only. Do not expose it directly to the internet.</p>
+    </section>
+
+    <section class="dashboard" id="dashboardView" hidden>
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="View public portfolio"><span class="brand-mark">DM</span><span>Dr. Daniel Mengistu<small>PORTFOLIO ADMIN</small></span></a>
+        <div class="top-actions"><a href="/" target="_blank" rel="noopener noreferrer">View portfolio ↗</a><button class="button button-outline" id="logoutButton" type="button">Sign out</button></div>
+      </header>
+      <div class="admin-layout">
+        <aside class="sidebar">
+          <p class="eyebrow">MANAGE CONTENT</p>
+          <nav id="sectionNav" aria-label="Content sections">
+            <button type="button" data-section="profile">Profile & photo</button>
+            <button type="button" data-section="projects">Projects</button>
+            <button type="button" data-section="updates">Latest updates</button>
+            <button type="button" data-section="experience">Experience</button>
+            <button type="button" data-section="skills">Skills</button>
+            <button type="button" data-section="education">Education</button>
+            <button type="button" data-section="contact">Contact details</button>
+            <button type="button" data-section="password">Change password</button>
+          </nav>
+          <p class="sidebar-note">Changes are saved to the local SQLite database and appear on the public portfolio.</p>
+        </aside>
+        <section class="editor-area" aria-labelledby="sectionTitle">
+          <div class="section-toolbar">
+            <div><p class="eyebrow">PORTFOLIO CONTENT</p><h1 id="sectionTitle">Projects</h1></div>
+            <button class="button button-primary" type="button" id="newRecordButton">+ Add item</button>
+          </div>
+          <p class="status-message" id="dashboardMessage" role="status" aria-live="polite"></p>
+          <div class="editor-layout" id="editorLayout">
+            <div class="record-list-wrap" id="recordListWrap">
+              <h2>Items</h2>
+              <div class="record-list" id="recordList"></div>
+            </div>
+            <form class="record-editor" id="recordForm">
+              <div class="empty-state" id="emptyState">Choose an item to edit, or add a new one.</div>
+              <div id="fieldContainer" hidden></div>
+              <div class="editor-actions" id="editorActions" hidden>
+                <button class="button button-primary" type="submit">Save changes</button>
+                <button class="button button-danger" type="button" id="deleteButton">Delete item</button>
+              </div>
+            </form>
+          </div>
+          <section class="password-panel" id="passwordPanel" aria-labelledby="passwordTitle" hidden>
+            <form class="password-form" id="passwordForm">
+              <p class="eyebrow">ACCOUNT SECURITY</p>
+              <h2 id="passwordTitle">Change your password</h2>
+              <p class="muted">Enter your current password, then choose a new one of at least 14 characters.</p>
+              <label class="field">Current password<input name="currentPassword" type="password" autocomplete="current-password" minlength="14" maxlength="128" required></label>
+              <label class="field">New password<input name="newPassword" type="password" autocomplete="new-password" minlength="14" maxlength="128" required></label>
+              <label class="field">Confirm new password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="14" maxlength="128" required></label>
+              <button class="button button-primary" type="submit">Update password</button>
+            </form>
+            <p class="account-note">After changing it, all admin sessions will be signed out. Sign in again with your new password.</p>
+          </section>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>
