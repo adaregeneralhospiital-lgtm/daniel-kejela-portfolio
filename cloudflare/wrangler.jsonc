@@ -15,5 +15,11 @@
       "database_id": "3264db6b-74df-4cf9-a879-93d385c57d76",
       "migrations_dir": "./migrations"
     }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "UPLOADS",
+      "bucket_name": "daniel-kejela-portfolio-uploads"
+    }
   ]
 }
