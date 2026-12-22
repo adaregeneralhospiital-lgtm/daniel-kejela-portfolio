@@ -12,7 +12,7 @@
     {
       "binding": "DB",
       "database_name": "daniel-kejela-portfolio",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "3264db6b-74df-4cf9-a879-93d385c57d76",
       "migrations_dir": "./migrations"
     }
   ],
